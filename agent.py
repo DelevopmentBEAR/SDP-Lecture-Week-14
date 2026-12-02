@@ -39,5 +39,5 @@ def generate_response(user_message): # e.g. "What is the best way to care for a 
     print(ai_message_text)
     
 if __name__ == "__main__":
-    user_message = "What is the best way to care for a fiddle leaf fig?"
+    user_message = "Where is my order with ID 1234567890?"
     generate_response(user_message)
