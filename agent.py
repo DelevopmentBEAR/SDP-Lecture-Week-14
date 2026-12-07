@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain.messages import HumanMessage
 from tools.order_status_tools import get_order_status
+from langgraph.checkpoint.memory import InMemorySaver
 
 load_dotenv()
 LLM_MODEL = os.environ.get("AGENT_LLM_MODEL")
@@ -22,13 +23,21 @@ agent = create_agent(
     tools=[
         get_order_status,
         ],
-    system_prompt=agent_system_prompt
+    system_prompt=agent_system_prompt,
+    checkpointer=InMemorySaver()
 )
 
-def generate_response(user_message): # e.g. "What is the best way to care for a fiddle leaf fig?"
+def generate_response(user_message, thread_id): # e.g. "What is the best way to care for a fiddle leaf fig?"
     
     human_message = HumanMessage(user_message)
-    response = agent.invoke({"messages": [human_message]})
+    
+    config = {
+        "configurable": {
+            "thread_id": str(thread_id)
+        }
+    }
+    
+    response = agent.invoke({"messages": [human_message]}, config)
     
     messages = response["messages"]
     for message in messages:
@@ -37,6 +46,7 @@ def generate_response(user_message): # e.g. "What is the best way to care for a 
     ai_message = messages[-1] # -1 The last thing in the list
     ai_message_text = ai_message.text
     print(ai_message_text)
+    return ai_message_text
     
 if __name__ == "__main__":
     user_message = "Where is my order with ID 1234567890?"
