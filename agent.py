@@ -3,9 +3,12 @@ from dotenv import load_dotenv
 
 from langchain.agents import create_agent
 from langchain.messages import HumanMessage
+from langgraph.checkpoint.memory import InMemorySaver
+
 from tools.order_status_tools import get_order_status
 from tools.plant_search_tools import search_plants_by_price, search_plants_by_name
-from langgraph.checkpoint.memory import InMemorySaver
+from plant_search_rag.plant_search_rag import plant_rag_query
+
 
 # Load environment variables from .env file
 load_dotenv()
@@ -29,6 +32,7 @@ agent = create_agent(
         get_order_status,
         search_plants_by_price,
         search_plants_by_name,
+        plant_rag_query,
         ],
     system_prompt=agent_system_prompt,
     checkpointer=InMemorySaver()
