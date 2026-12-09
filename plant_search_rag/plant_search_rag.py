@@ -82,7 +82,7 @@ def create_retriever(generate_embeddings=False):
         venctor_store = Chroma.from_documents(
             collection_name=collection_name,
             documents=documents,
-            embedding_function=gemini_embeddings,
+            embedding=gemini_embeddings,
             persist_directory=persist_dicrectory,
         ) 
         
