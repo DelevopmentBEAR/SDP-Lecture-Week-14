@@ -37,14 +37,17 @@ whose contains the provided name. Makes partial matches, is not case sensitive, 
 @tool(description=search_plants_by_name_tool_description)
 def search_plants_by_name(name: str) -> list | str:
     url = f"{BASE_API_URL}/search/name"
-    response = requests.get(url, name)
+    query = {"name": name}
+    response = requests.get(url, query)
     if response.status_code != 200:
         return {"error": f"Failed to fetch plant search results. Status code: {response.status_code}"}
     else:
         return response.json()
 
 if __name__ == "__main__":
-    response = search_plants_by_price({"min_price": 35, "max_price": 40})
+    response = search_plants_by_price.invoke({
+        "query": {"min_price": 35, "max_price": 40}
+    })
     pprint(response)
-    
-# pprint(search_plants_by_price({"min_price": 35, "max_price": 40}))
+
+    pprint(search_plants_by_name.invoke({"name": "bird"}))
