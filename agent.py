@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain.messages import HumanMessage
 from tools.order_status_tools import get_order_status
+from tools.plant_search_tools import search_plants_by_price
 from langgraph.checkpoint.memory import InMemorySaver
 
 load_dotenv()
@@ -45,7 +46,7 @@ def generate_response(user_message, thread_id): # e.g. "What is the best way to 
         
     ai_message = messages[-1] # -1 The last thing in the list
     ai_message_text = ai_message.text
-    print(ai_message_text)
+    #print(ai_message_text)
     return ai_message_text
     
 if __name__ == "__main__":
