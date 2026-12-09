@@ -94,5 +94,15 @@ def create_retriever(generate_embeddings=False):
             persist_directory=persist_dicrectory,
         )
         
-    # 
+    query = 'What is a good plant for a sunny window?'
+    results = venctor_store.max_marginal_relevance_search(query, k=5)
+    for res in results:
+        print(res)
+        
+    # fetch_k = initially picks this many documents that relate to the question
+    # k = then picks this number from the initial selection, favoring varity
     retriever = venctor_store.as_retriever(search_type='mmr', search_kwargs={'k': 5, 'fetch_k': 15}) 
+    return retriever
+
+if __name__ == '__main__':
+    create_retriever(True)
