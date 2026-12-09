@@ -93,7 +93,8 @@ def create_retriever(generate_embeddings=False):
             embedding=gemini_embeddings,
             persist_directory=persist_dicrectory,
         )
-        
+    
+    # Example question/query for testing    
     query = 'What is a good plant for a sunny window?'
     results = venctor_store.max_marginal_relevance_search(query, k=5)
     for res in results:
